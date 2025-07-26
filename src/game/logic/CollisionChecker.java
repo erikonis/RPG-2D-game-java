@@ -28,7 +28,7 @@ public class CollisionChecker {
         int entityTopRow = entityCollisionTopY / GameConstants.TILE_SIZE;
         int entityBottomRow = entityCollisionBottomY / GameConstants.TILE_SIZE;
 
-        Tile tile1, tile2, tile3;
+        boolean tile1, tile2, tile3;
 
         // Check for collision based on the entity's direction
 
@@ -36,34 +36,34 @@ public class CollisionChecker {
             switch (entity.getDirection()) {
                 case UP:
                     entityTopRow = (entityCollisionTopY - entity.getSpeed()) / GameConstants.TILE_SIZE;
-                    tile1 = gp.tileM.map.get(entityTopRow).get(entityLeftCol);
-                    tile2 = gp.tileM.map.get(entityTopRow).get(entityRightCol);
+                    tile1 = gp.mapM.map.get(entityTopRow).get(entityLeftCol).collision || gp.mapM.propsMap.get(entityTopRow).get(entityLeftCol).collision;
+                    tile2 = gp.mapM.map.get(entityTopRow).get(entityRightCol).collision || gp.mapM.propsMap.get(entityTopRow).get(entityRightCol).collision;
 
-                    entity.collisionUp = tile1.collision || tile2.collision;
+                    entity.collisionUp = tile1 || tile2;
                     break;
 
                 case DOWN:
                     entityBottomRow = (entityCollisionBottomY + entity.getSpeed()) / GameConstants.TILE_SIZE;
-                    tile1 = gp.tileM.map.get(entityBottomRow).get(entityLeftCol);
-                    tile2 = gp.tileM.map.get(entityBottomRow).get(entityRightCol);
+                    tile1 = gp.mapM.map.get(entityBottomRow).get(entityLeftCol).collision || gp.mapM.propsMap.get(entityBottomRow).get(entityLeftCol).collision;
+                    tile2 = gp.mapM.map.get(entityBottomRow).get(entityRightCol).collision || gp.mapM.propsMap.get(entityBottomRow).get(entityRightCol).collision;
 
-                    entity.collisionDown = tile1.collision || tile2.collision;
+                    entity.collisionDown = tile1 || tile2;
                     break;
 
                 case RIGHT:
                     entityRightCol = (entityCollisionRightX + entity.getSpeed()) / GameConstants.TILE_SIZE;
-                    tile1 = gp.tileM.map.get(entityTopRow).get(entityRightCol);
-                    tile2 = gp.tileM.map.get(entityBottomRow).get(entityRightCol);
+                    tile1 = gp.mapM.map.get(entityTopRow).get(entityRightCol).collision || gp.mapM.propsMap.get(entityTopRow).get(entityRightCol).collision;
+                    tile2 = gp.mapM.map.get(entityBottomRow).get(entityRightCol).collision || gp.mapM.propsMap.get(entityBottomRow).get(entityRightCol).collision;
 
-                    entity.collisionRight = tile1.collision || tile2.collision;
+                    entity.collisionRight = tile1|| tile2;
                     break;
 
                 case LEFT:
                     entityLeftCol = (entityCollisionLeftX - entity.getSpeed()) / GameConstants.TILE_SIZE;
-                    tile1 = gp.tileM.map.get(entityTopRow).get(entityLeftCol);
-                    tile2 = gp.tileM.map.get(entityBottomRow).get(entityLeftCol);
+                    tile1 = gp.mapM.map.get(entityTopRow).get(entityLeftCol).collision || gp.mapM.propsMap.get(entityTopRow).get(entityLeftCol).collision;
+                    tile2 = gp.mapM.map.get(entityBottomRow).get(entityLeftCol).collision || gp.mapM.propsMap.get(entityBottomRow).get(entityLeftCol).collision;
 
-                    entity.collisionLeft = tile1.collision || tile2.collision;
+                    entity.collisionLeft = tile1 || tile2;
                     break;
 
                 case UP_RIGHT:
@@ -74,7 +74,7 @@ public class CollisionChecker {
                     int topRow = (entityCollisionTopY + dy) / GameConstants.TILE_SIZE;
                     boolean flag = false;
                     for (int col = entityLeftCol; col <= entityRightCol; col++) {
-                        if (gp.tileM.map.get(topRow).get(col).collision) {
+                        if (gp.mapM.map.get(topRow).get(col).collision || gp.mapM.propsMap.get(topRow).get(col).collision) {
                              flag = true;
                             break;
                         }
@@ -86,7 +86,7 @@ public class CollisionChecker {
                     int rightCol = (entityCollisionRightX + dx) / GameConstants.TILE_SIZE;
                     flag = false;
                     for (int row = entityTopRow; row <= entityBottomRow; row++) {
-                        if (gp.tileM.map.get(row).get(rightCol).collision) {
+                        if (gp.mapM.map.get(row).get(rightCol).collision || gp.mapM.propsMap.get(row).get(rightCol).collision) {
                             flag = true;
                             break;
                         }
@@ -104,7 +104,7 @@ public class CollisionChecker {
                     topRow = (entityCollisionTopY + dy) / GameConstants.TILE_SIZE;
                     flag = false;
                     for (int col = entityLeftCol; col <= entityRightCol; col++) {
-                        if (gp.tileM.map.get(topRow).get(col).collision) {
+                        if (gp.mapM.map.get(topRow).get(col).collision || gp.mapM.propsMap.get(topRow).get(col).collision) {
                             flag = true;
                             break;
                         }
@@ -116,7 +116,7 @@ public class CollisionChecker {
                     int leftCol = (entityCollisionLeftX + dx) / GameConstants.TILE_SIZE;
                     flag = false;
                     for (int row = entityTopRow; row <= entityBottomRow; row++) {
-                        if (gp.tileM.map.get(row).get(leftCol).collision) {
+                        if (gp.mapM.map.get(row).get(leftCol).collision || gp.mapM.propsMap.get(row).get(leftCol).collision) {
                             flag = true;
                             break;
                         }
@@ -134,7 +134,7 @@ public class CollisionChecker {
                     int bottomRow = (entityCollisionBottomY + dy) / GameConstants.TILE_SIZE;
                     flag = false;
                     for (int col = entityLeftCol; col <= entityRightCol; col++) {
-                        if (gp.tileM.map.get(bottomRow).get(col).collision) {
+                        if (gp.mapM.map.get(bottomRow).get(col).collision || gp.mapM.propsMap.get(bottomRow).get(col).collision) {
                             flag = true;
                             break;
                         }
@@ -146,7 +146,7 @@ public class CollisionChecker {
                     rightCol = (entityCollisionRightX + dx) / GameConstants.TILE_SIZE;
                     flag = false;
                     for (int row = entityTopRow; row <= entityBottomRow; row++) {
-                        if (gp.tileM.map.get(row).get(rightCol).collision) {
+                        if (gp.mapM.map.get(row).get(rightCol).collision || gp.mapM.propsMap.get(row).get(rightCol).collision) {
                             flag = true;
                             break;
                         }
@@ -164,7 +164,7 @@ public class CollisionChecker {
                     bottomRow = (entityCollisionBottomY + dy) / GameConstants.TILE_SIZE;
                     flag = false;
                     for (int col = entityLeftCol; col <= entityRightCol; col++) {
-                        if (gp.tileM.map.get(bottomRow).get(col).collision) {
+                        if (gp.mapM.map.get(bottomRow).get(col).collision || gp.mapM.propsMap.get(bottomRow).get(col).collision) {
                             flag = true;
                             break;
                         }
@@ -176,7 +176,7 @@ public class CollisionChecker {
                     leftCol = (entityCollisionLeftX + dx) / GameConstants.TILE_SIZE;
                     flag = false;
                     for (int row = entityTopRow; row <= entityBottomRow; row++) {
-                        if (gp.tileM.map.get(row).get(leftCol).collision) {
+                        if (gp.mapM.map.get(row).get(leftCol).collision || gp.mapM.propsMap.get(row).get(leftCol).collision) {
                             flag = true;
                             break;
                         }

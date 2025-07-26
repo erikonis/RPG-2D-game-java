@@ -36,3 +36,11 @@ Ah yes, also the IDLE animations are now present once the character stops.
 
 Other than that, in the roadmap I have to make an adaptive camera to be fixed to the 
 character. This shall be for the next week.
+
+2025-07-26:
+I did not log the whole progress, but there was quite a lot of it. I was constantly refining the whole implementation
+to make it all more convenient in the future. I finally implemented collisions and created a new map layer - the prop
+layer, allowing map to have dynamic objects that can be interactable. Additionally, I am implementing objects.
+The whole tile and prop textures loading is redone to make it more robust and flexible and easier to use.
+
+For now just 1 object exists - key. Next time I shall add the others, as the textures are already there.

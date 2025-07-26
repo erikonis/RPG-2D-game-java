@@ -4,7 +4,29 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fb74ef17-5702-4636-a48c-ef920278a367" name="Changes" comment="" />
+    <list default="true" id="fb74ef17-5702-4636-a48c-ef920278a367" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/game/constants/GameConstants.class" beforeDir="false" afterPath="$PROJECT_DIR$/bin/game/constants/GameConstants.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/game/logic/CollisionChecker.class" beforeDir="false" afterPath="$PROJECT_DIR$/bin/game/logic/CollisionChecker.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/game/map/Prop.class" beforeDir="false" afterPath="$PROJECT_DIR$/bin/game/map/Prop.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/game/map/TileManager.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/gui/view/GamePanel.class" beforeDir="false" afterPath="$PROJECT_DIR$/bin/gui/view/GamePanel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/resources/maps/map0.csv" beforeDir="false" afterPath="$PROJECT_DIR$/bin/resources/maps/map0.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/resources/textures/tiles/mini-tree.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/resources/textures/tiles/table.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/bin/resources/textures/tiles/water.png" beforeDir="false" afterPath="$PROJECT_DIR$/bin/resources/textures/tiles/water.png" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/DevLogs" beforeDir="false" afterPath="$PROJECT_DIR$/src/DevLogs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/constants/GameConstants.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/constants/GameConstants.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/logic/CollisionChecker.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/logic/CollisionChecker.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/map/Prop.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/map/Prop.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/game/map/TileManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/game/map/MapManager.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/gui/view/GamePanel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/gui/view/GamePanel.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/resources/maps/map0.csv" beforeDir="false" afterPath="$PROJECT_DIR$/src/resources/maps/map0.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/resources/textures/tiles/mini-tree.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/resources/textures/tiles/table.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/resources/textures/tiles/water.png" beforeDir="false" afterPath="$PROJECT_DIR$/src/resources/textures/tiles/water.png" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -20,7 +42,7 @@
     </option>
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/2D-RPG-game-java" />
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/src/game/logic/CollisionChecker.java" root0="SKIP_INSPECTION" />
@@ -32,36 +54,45 @@
   &quot;associatedIndex&quot;: 2
 }</component>
   <component name="ProjectId" id="2zowOhjaUSCmGHS3H4ryzOktpwZ" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="1" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Application.Main.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;project.structure.last.edited&quot;: &quot;Problems&quot;,
-    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
-    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.editor&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/APPS/CODING/GitHub/java/RPG-2D-game-java/src/resources/maps",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Problems",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.keymap",
+    "vue.rearranger.settings.migration": "true"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\APPS\CODING\GitHub\java\RPG-2D-game-java\src\resources\maps" />
+    </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\APPS\CODING\GitHub\java\RPG-2D-game-java\src\resources\textures\objects" />
       <recent name="C:\APPS\CODING\GitHub\java\RPG-2D-game-java\src\maps\templates" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
+      <recent name="game.constants" />
       <recent name="game.map" />
     </key>
   </component>
@@ -106,21 +137,11 @@
       <workItem from="1752942732858" duration="5028000" />
       <workItem from="1752955996043" duration="864000" />
       <workItem from="1753006301594" duration="509000" />
+      <workItem from="1753547629149" duration="14278000" />
     </task>
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
-  </component>
-  <component name="XDebuggerManager">
-    <breakpoint-manager>
-      <breakpoints>
-        <line-breakpoint enabled="true" type="java-line">
-          <url>file://$PROJECT_DIR$/src/game/map/TileManager.java</url>
-          <line>34</line>
-          <option name="timeStamp" value="1" />
-        </line-breakpoint>
-      </breakpoints>
-    </breakpoint-manager>
   </component>
 </project>

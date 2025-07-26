@@ -13,13 +13,13 @@ import game.entities.Entity;
 import game.entities.Playable;
 import game.entities.player.Player;
 import game.logic.CollisionChecker;
-import game.map.TileManager;
+import game.map.MapManager;
+import game.objects.objects.OBJ_Key;
+import game.objects.ObjectManager;
 import gui.control.KeyHandler;
 
 public class GamePanel extends JPanel implements Runnable{
-	
 
-	
 	//PER INSTANCE
 	final int maxScreenCol = GameConstants.MAX_SCREEN_COLS; //16 optimal
 	final int maxScreenRow = GameConstants.MAX_SCREEN_ROWS; //12 optimal
@@ -33,9 +33,10 @@ public class GamePanel extends JPanel implements Runnable{
 	//OBJECTS
 	Thread gameThread; //For timing in the game
 	KeyHandler keyHandler = new KeyHandler();
-	
+
 	//Managers
-    public TileManager tileM = new TileManager(this);
+    public MapManager mapM = new MapManager(this);
+	public ObjectManager objectM = new ObjectManager(this, mapM);
 
     //Checkers
     CollisionChecker collisionChecker = new CollisionChecker(this);
@@ -51,8 +52,12 @@ public class GamePanel extends JPanel implements Runnable{
 
 		Entity player = new Player(this, keyHandler, playerX, playerY, spritePaths);
 
+		//ENTITIES INITIALIZATION
 		entities.add(player);
 		this.player = (Playable) player; //Casting to Playable interface
+
+		//OBJECTS INITIALIZATION
+		objectM.add(new OBJ_Key("Secret Key", "door1"));
 	}
 
 	public GamePanel() {
@@ -98,17 +103,23 @@ public class GamePanel extends JPanel implements Runnable{
 	
 	public void update() {
 
+		//Update objects
+		objectM.update();
+
+		//Update player
 		for (Entity entity : entities) {
 			collisionChecker.checkTile(entity);
 			entity.update();
 		}
+
 	}
 	
 	public void paintComponent(Graphics g) {
 		super.paintComponent(g); //for custom drawing
 		Graphics2D g2 = (Graphics2D) g;
 		
-		tileM.draw(g2);
+		mapM.draw(g2);
+		objectM.draw(g2);
 
 		for (Entity entity : entities) {
 			entity.draw(g2);
