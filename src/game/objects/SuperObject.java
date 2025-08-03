@@ -1,19 +1,23 @@
 package game.objects;
 
 import game.constants.GameConstants;
+import game.entities.Entity;
 import gui.view.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.function.Consumer;
 
 import static game.constants.GameConstants.TILE_SIZE;
 
-public abstract class Object {
+public abstract class SuperObject {
     public BufferedImage image;
     public String name;
     public int worldX;
     public int worldY;
     public boolean collision = false;
+    public Rectangle solidArea = new Rectangle(0, 0, TILE_SIZE, TILE_SIZE);
+    protected Consumer<SuperObject> onRemove;
 
 
     public void draw(Graphics2D g2, GamePanel gp){
@@ -39,9 +43,27 @@ public abstract class Object {
                 }
             }
         }
-
-
     };
 
+    /**
+     * Sets the coordinates of the object in the world.
+     * @param x - X coordinate in the world
+     * @param y - Y coordinate in the world
+     */
+    public void setCoords(int x, int y){
+        this.worldX = x;
+        this.worldY = y;
+    }
+
+    public String getName(){
+        return this.name;
+    }
+
     public abstract void update();
+
+    public abstract void collides(Entity entity);
+
+    public void setOnRemove(Consumer<SuperObject> onRemove){
+        this.onRemove = onRemove;
+    }
 }

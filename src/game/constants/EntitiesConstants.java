@@ -12,6 +12,7 @@ public class EntitiesConstants {
 
 	//HUMAN DEFAULTS:
 	public static final int DEFAULT_HUMAN_SPEED = 4;
+	public static final int HUMAN_INVENTORY_SIZE = 20; //Default inventory size for humans
 	
 	//Sprites
 	public static final int SPRITE_WIDTH = 16;

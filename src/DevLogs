@@ -44,3 +44,7 @@ layer, allowing map to have dynamic objects that can be interactable. Additional
 The whole tile and prop textures loading is redone to make it more robust and flexible and easier to use.
 
 For now just 1 object exists - key. Next time I shall add the others, as the textures are already there.
+
+2025-07-27:
+I implemented object collisions. However, I used AI recommendations to handle the cases, when the object
+cannot be passed. Have to revert it back to the original logic that I thought of before, as it is better.

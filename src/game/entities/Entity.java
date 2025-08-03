@@ -19,7 +19,8 @@ import static game.constants.EntitiesConstants.SPAWN_X;
 import static game.constants.EntitiesConstants.SPAWN_Y;
 
 public abstract class Entity {
-	
+
+	public String name = "Entity";
 	protected Direction direction = Direction.DOWN;
 	protected Action action = Action.IDLE; //Action of the entity, e.g. IDLE, MOVEMENT
 	protected int speed; // in pixels per frame

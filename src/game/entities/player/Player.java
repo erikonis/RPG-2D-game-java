@@ -12,7 +12,8 @@ import gui.control.KeyHandler;
 import gui.view.GamePanel;
 
 public class Player extends Human implements Playable {
-	
+
+	public String name = "Player";
 	KeyHandler keyH;
 
 	public final int screenX, screenY;
@@ -113,5 +114,9 @@ public class Player extends Human implements Playable {
 	public void draw(Graphics2D g2) {
 		g2.drawImage(getCurrentSprite(FRAMES_PER_SPRITE), screenX, screenY, RENDER_WIDTH,
 				RENDER_HEIGHT, null);
+	}
+
+	public void setName(String name) {
+		this.name = name;
 	}
 }
