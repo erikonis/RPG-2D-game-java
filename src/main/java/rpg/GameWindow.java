@@ -7,6 +7,7 @@ import java.awt.EventQueue;
 import java.awt.Graphics2D;
 import java.awt.GraphicsDevice;
 import java.awt.GraphicsEnvironment;
+import java.awt.Rectangle;
 import java.awt.Toolkit;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
@@ -52,6 +53,8 @@ public final class GameWindow {
     private volatile boolean running = true;
     private volatile boolean lostFocus;
     private boolean fullScreen;
+    /** Place and size before the change to full screen. */
+    private Rectangle normalBounds;
 
     public GameWindow(String title, Path folder) {
         game = new Game(new Speakers(), folder, () -> running = false);
@@ -128,6 +131,7 @@ public final class GameWindow {
             long rest = next - System.nanoTime();
             if (rest > 0) LockSupport.parkNanos(rest);
         }
+        game.leave();
         frame.dispose();
     }
 
@@ -160,9 +164,11 @@ public final class GameWindow {
         try {
             EventQueue.invokeAndWait(() -> {
                 GraphicsDevice device = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
+                if (fullScreen) normalBounds = frame.getBounds();
                 frame.dispose();
                 frame.setUndecorated(fullScreen);
                 device.setFullScreenWindow(fullScreen ? frame : null);
+                if (!fullScreen && normalBounds != null) frame.setBounds(normalBounds);
                 frame.setVisible(true);
                 canvas.createBufferStrategy(2);
                 canvas.requestFocus();

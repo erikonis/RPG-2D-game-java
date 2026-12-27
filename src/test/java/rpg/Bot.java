@@ -21,7 +21,7 @@ import rpg.world.World;
  * Plays the game by itself with the same intents as a person. It finds its way, talks to people and fights
  * with simple rules. If it reaches the end, a person can do so as well.
  */
-final class Bot {
+class Bot {
     private static final int PATIENCE = 60 * 120;
     final World world;
     private final Story story = new Story();
@@ -31,18 +31,19 @@ final class Bot {
 
     Bot(World world) {
         this.world = world;
-        react();
     }
 
     private Player player() {
         return world.player();
     }
 
-    private void step(Intent intent) {
+    /** Carries out an intent for one step. */
+    protected void step(Intent intent) {
         world.update(intent);
         react();
     }
 
+    /** Listens to everybody until the end and notes how the game goes on. */
     private void react() {
         for (var events = world.takeEvents(); !events.isEmpty(); events = world.takeEvents()) {
             for (Event event : events) {

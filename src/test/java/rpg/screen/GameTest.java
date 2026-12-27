@@ -104,6 +104,20 @@ class GameTest {
     }
 
     @Test
+    void closingTheWindowKeepsTheProgressButNotInTheMiddleOfAConversation() {
+        game.startNew();
+        game.world().emit(Event.Kind.CONVERSATION, "elder", 0, 0);
+        game.update();
+        game.leave();
+        assertFalse(new Game(Audio.SILENT, folder, () -> { }).resume());
+        while (!game.isPlaying()) press(Action.USE);
+        game.leave();
+        Game later = new Game(Audio.SILENT, folder, () -> { });
+        assertTrue(later.resume());
+        assertTrue(later.world().hasFlag("met-elder"));
+    }
+
+    @Test
     void defeatOffersANewAttempt() {
         game.startNew();
         game.world().emit(Event.Kind.DEFEAT, "", 0, 0);

@@ -106,6 +106,16 @@ public final class Game {
         if (screens.peek() instanceof PlayScreen play) play.pause();
     }
 
+    /**
+     * The window is about to close. The game is saved, except in moments that cannot be continued:
+     * during a conversation, whose effects come at its end, after a defeat, and in front of a boss.
+     */
+    public void leave() {
+        World world = world();
+        boolean calm = isPlaying() || screens.peek() instanceof PauseScreen;
+        if (world != null && calm && world.player().isAlive() && !world.level().isSealed()) save(world);
+    }
+
     public boolean isFullScreen() {
         return settings.fullScreen();
     }

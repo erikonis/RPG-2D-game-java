@@ -16,18 +16,21 @@ class PlaythroughTest {
     /** The whole quest without the optional parts. */
     static Bot play(long seed) {
         Bot bot = new Bot(World.start(seed));
-        Runnable[] steps = {
+        for (Runnable step : quest(bot)) {
+            step.run();
+            if (bot.defeated) break;
+        }
+        return bot;
+    }
+
+    static Runnable[] quest(Bot bot) {
+        return new Runnable[] {
             () -> bot.use(25, 8), () -> bot.use(39, 15), () -> bot.leaveTo("forest"),
             () -> bot.use(37, 20), () -> bot.use(55, 40), () -> bot.use(57, 32), () -> bot.use(56, 16),
             () -> bot.use(53, 12), () -> bot.leaveTo("cave"),
             () -> bot.use(5, 36), () -> bot.use(50, 15), () -> bot.use(28, 12), () -> bot.use(9, 6), () -> bot.use(24, 6),
             () -> bot.leaveTo("crypt"), bot::fightAll,
             () -> bot.leaveTo("forest"), () -> bot.leaveTo("village"), () -> bot.use(23, 7)};
-        for (Runnable step : steps) {
-            step.run();
-            if (bot.defeated) break;
-        }
-        return bot;
     }
 
     public static void main(String[] arguments) {
