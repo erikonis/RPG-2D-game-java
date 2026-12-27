@@ -11,6 +11,7 @@ import java.util.Optional;
 import rpg.audio.Audio;
 import rpg.save.SaveFile;
 import rpg.save.Settings;
+import rpg.save.TextFile;
 import rpg.story.Story;
 import rpg.world.World;
 
@@ -35,9 +36,18 @@ public final class Game {
      * @param quit   what happens when the player leaves the game
      */
     public Game(Audio audio, Path folder, Runnable quit) {
+        this(audio, new SaveFile(folder.resolve("saved-game.txt")), new Settings(folder.resolve("settings.txt")), quit);
+    }
+
+    /** The game as part of a page, which the player leaves without a menu. */
+    public Game(Audio audio, TextFile savedGame, TextFile settings) {
+        this(audio, new SaveFile(savedGame), new Settings(settings), null);
+    }
+
+    private Game(Audio audio, SaveFile saves, Settings settings, Runnable quit) {
         this.audio = audio;
-        this.saves = new SaveFile(folder.resolve("saved-game.txt"));
-        this.settings = new Settings(folder.resolve("settings.txt"));
+        this.saves = saves;
+        this.settings = settings;
         this.quit = quit;
         audio.setVolume(settings.sounds(), settings.music());
         showTitle();
@@ -91,6 +101,10 @@ public final class Game {
             System.err.println("The game could not be saved: " + e.getMessage());
             return false;
         }
+    }
+
+    boolean isInPage() {
+        return quit == null;
     }
 
     void quit() {

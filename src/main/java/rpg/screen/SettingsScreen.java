@@ -49,7 +49,9 @@ final class SettingsScreen extends Screen {
         menu.draw(g, Game.WIDTH / 2, 42);
         for (int i = 0; i < KEYS.length; i++) {
             Text.draw(g, KEYS[i][0], 104, 106 + i * Text.LINE, Text.MUTED);
-            Text.draw(g, KEYS[i][1], 188, 106 + i * Text.LINE, Text.LIGHT);
+            // In a page the tab key leads out of the game, as everywhere in a browser.
+            String key = game.isInPage() && KEYS[i][1].equals("I or Tab") ? "I" : KEYS[i][1];
+            Text.draw(g, key, 188, 106 + i * Text.LINE, Text.LIGHT);
         }
     }
 }

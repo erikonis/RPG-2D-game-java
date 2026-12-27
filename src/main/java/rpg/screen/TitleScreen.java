@@ -26,7 +26,7 @@ final class TitleScreen extends Screen {
         }));
         entries.add(Entry.of("New game", this::begin));
         entries.add(Entry.of("Settings", () -> game.open(new SettingsScreen(game))));
-        entries.add(Entry.of("Quit", game::quit));
+        if (!game.isInPage()) entries.add(Entry.of("Quit", game::quit));
         menu = new Menu(game, entries);
         scene.takeEvents();
         game.audio.music("title");
