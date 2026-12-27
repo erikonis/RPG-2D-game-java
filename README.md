@@ -4,7 +4,7 @@ A top-down role-playing game in plain Java. It uses no game engine and no librar
 
 ![The hero fights in the forest and against the Ember Spirit](docs/pictures/play.gif)
 
-The lantern of Willow Village has gone out. Something came out of the old mine and carried its flame away. The way to bring it back leads through a forest, past two locked gates and down to the spirit that guards it. A first game takes about ten to twenty minutes.
+The lantern of Willow Village has gone out. Something came out of the old mine and carried its flame away. The way to bring it back leads through a forest, past two locked gates and down to the spirit that guards it.
 
 | | |
 | --- | --- |
@@ -20,7 +20,7 @@ You need Java 17 or newer. Clone the repository, then build and start the game:
 java -jar target/lost-lantern.jar
 ```
 
-On Windows, use `mvnw.cmd package` for the first line. The game is a single file and runs on Linux, Windows and macOS.
+On Windows, use `mvnw.cmd package` for the first line. The game is a single file. It was tested on Linux; Windows and macOS have the same Java, but nobody has tried them yet.
 
 | Key | Action |
 | --- | --- |
