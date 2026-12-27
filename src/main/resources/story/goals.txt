@@ -1,0 +1,8 @@
+// The quest: the condition that completes a step, and the text on the screen
+met-elder | Talk to Elder Genji at the lantern
+met-smith | Ask Smith Tomo for a sword
+met-hunter | Cross the forest and find Hunter Aya
+gate:forest:53,12 | Find the gold key and open the old mine
+gate:cave:28,12 | Find the silver key in the mine
+ember-spirit | Defeat the Ember Spirit
+lantern-lit | Bring the ember back to the lantern

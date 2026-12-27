@@ -1,0 +1,23 @@
+title Shop
+theme house
+music village
+
+map
+############
+#..........#
+#C.C....C..#
+#....D.....#
+#..........#
+#..........#
+#F........E#
+#FG..A....E#
+#####B######
+end
+
+A spawn door up
+B portal village shop
+C prop shelf
+D person merchant down
+E prop pot
+F prop barrel
+G prop crate

@@ -1,0 +1,26 @@
+title Elder's House
+theme house
+music village
+
+map
+##############
+#............#
+#.C.D....G..E#
+#............#
+#............#
+#..I....F....#
+#............#
+#..........H.#
+#E....A......#
+######B#######
+end
+
+A spawn door up
+B portal village elder-house
+C prop bookshelf + read books
+D prop bookshelf
+E prop plant
+F prop table
+G prop bed
+H chest potion 2
+I person monk right

@@ -1,0 +1,79 @@
+title Willow Village
+theme village
+music village
+
+map
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTT..TTTTTT..........TTTTTT....TTTTTTTTTT
+TTTTTTTTTT..TTTTTT..........TTTTTT....TTTTTTTTTT
+TTTTTTTTTT...............k............TTTTTTTTTT
+TTTTTTTTTT.........k..B...............TTTTTTTTTT
+TTTTTTTTTT.......................k............TT
+TTTTTTTTTT...........==A===...................TT
+TT...................====D=.C.................TT
+TT...................======...................TT
+TT..bb.bb...Z.EF.......==......ZYHI......k....TT
+TT....a..c.....G..k....==.........J.X.........TT
+TT..bb.bb......=.......==.j....k..==..........TT
+TT.............=.......==.........==..........TT
+TTTT......h....=....W..R=...k...k.==..K....Y..TT
+TTTT...........=.....======...k...==...L.M....TT
+TTTT.i.........=.....======.......==.......V..TT
+TTTT........================================U==S
+TTTT....i.j.===================================S
+TTTT........==.......======..e................TT
+TTTT.....k..==....d..======..........i..i.....TT
+TTTT...i....==.........==.....................TT
+TT..........==......j..==.......~~~~...j...k..TT
+TT.....i.j..==.........==.....~~~~~~~~........TT
+TT..j.......==.........==....h~~~~~~~~........TT
+TT.....NO...==Q.....i..==.....~~~~~~~~h.......TT
+TT......P...==.........==.....~~~~~~~~......i.TT
+TT......=================.N...~~~~~~~~........TT
+TT..f.j.=================.....~~~~~~~~..TTTTTTTT
+TT..........................i...~~~~....TTTTTTTT
+TTTTTTTT......j..k......................TTTTTTTT
+TTTTTTTT...........g....................TTTTTTTT
+TTTTTTTT....................TTTT...j....TTTTTTTT
+TTTTTTTT....................TTTT........TTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+end
+
+A prop lantern + read lantern
+B prop torii
+C prop statue
+D person elder down
+E prop house-orange
+F portal elder-house door
+G spawn elder-house down
+H prop house-shop
+I portal shop door
+J spawn shop down
+K prop house-smith
+L person smith down
+M prop weapon-rack
+N prop house-straw
+O portal grandmother-house door
+P spawn grandmother-house down
+Q prop house-red
+R spawn start down
+S portal forest west
+U spawn east left
+V prop sign + read sign-forest
+W prop well
+X prop cart
+Y prop barrel
+Z prop crate
+a prop scarecrow
+b prop sunflower
+c person farmer right
+d person child left
+e person traveller left
+f chest gold 8
+g prop stump
+h prop rock
+i prop tulip
+j prop daisy
+k prop grass

@@ -1,0 +1,146 @@
+// "@" begins a person: name of the pictures, then the name on the screen.
+// The first situation ("when") whose condition holds is used. Each line is one page. ">" is an effect.
+
+@lantern | Stone Lantern
+when lantern-lit
+The lantern burns, warm and steady.
+when has:ember
+The ember leaps from your hands into the lantern.
+Light spreads over the roofs of the village, and the shadows draw back into the forest.
+> take ember
+> flag lantern-lit
+> sound success
+> victory
+otherwise
+The village lantern is cold. Only ashes are left.
+
+@elder | Elder Genji
+when lantern-lit
+You brought the light back. The village will not forget it.
+when has:ember
+You carry the ember! Quickly, set it into the lantern.
+when gate:forest:53,12
+The spirit hides below the mine. Rest at a statue before you face it.
+when met-smith
+The mine lies beyond the forest, in the east. Hunter Aya knows the way.
+when met-elder
+See Smith Tomo first. His forge stands in the east of the village.
+otherwise
+There you are. Look at the lantern: three hundred years it burned, and last night it went out.
+Something came out of the old mine and carried the flame away. Since then, monsters walk in the forest.
+My legs are too old for this. Will you bring the ember back?
+Take my walking stick. And ask Smith Tomo for a real blade.
+> give stick
+> flag met-elder
+
+@smith | Smith Tomo
+when lantern-lit
+My forge has not burned so well in weeks.
+when met-smith
+Hold the sword firmly and keep moving. If an enemy flashes, step aside.
+when met-elder
+Genji sent you? Then it is true about the lantern.
+Here, this one is finished. It is short, but it is honest steel.
+Two potions as well. Come back in one piece.
+> give sword
+> give potion 2
+> flag met-smith
+otherwise
+No time. The fire has been weak since the lantern went out.
+
+@merchant | Mika
+when lantern-lit
+Business is good again, thanks to you!
+> shop merchant
+otherwise
+Welcome! A shield stops what the skulls in the mine throw at you.
+> shop merchant
+
+@grandmother | Grandmother Yuki
+when cat-found and not cat-thanked
+Mochi! There you are, you little rascal.
+You went into the forest for her? Take this. It has kept my family strong for generations.
+> flag cat-thanked
+> heart
+when cat-thanked
+Mochi sleeps all day now. She has seen enough of the world.
+when met-grandmother
+Mochi likes the clearing in the north-west of the forest.
+otherwise
+Have you seen my cat? Mochi ran into the forest when the light went out.
+She likes the clearing in the north-west. I would go myself, but at my age...
+> flag met-grandmother
+
+@cat | Mochi
+when cat-thanked
+Purr.
+when cat-found
+Meow!
+when met-grandmother
+Meow? She looks at you, yawns, and trots off towards the village.
+> flag cat-found
+> remove cat
+otherwise
+Meow. She does not know you.
+
+@hunter | Hunter Aya
+when lantern-lit
+The forest is quiet again. I might even miss the noise.
+when gate:forest:53,12
+So the mine is open. Take care, the bats are the least of it.
+when has:gold-key
+That is the key! The mine is north-east of here, between the rocks.
+when met-hunter
+Follow the path to the south-east. The cyclops sleeps badly, so be ready.
+otherwise
+Careful, traveller. The monsters come from the old mine, in the north-east.
+It is locked, and a cyclops took the gold key. He guards it south-east of here.
+Before he charges, he stops and flashes. Step aside, then strike.
+> flag met-hunter
+
+@farmer | Farmer Ken
+when lantern-lit
+Look at the sunflowers! They have turned to the lantern.
+otherwise
+Without the light, nothing wants to grow. Even the scarecrow looks scared.
+
+@child | Little Sora
+when lantern-lit
+I want to be like you when I am big!
+when met-smith
+Roll with Shift! Nothing can hit you while you roll. I practise all day.
+otherwise
+I am not afraid of the dark. Not much.
+
+@traveller | Traveller
+when lantern-lit
+Now I can finally travel on by night.
+otherwise
+Statues with a blue stone let you rest, they say. There is one near the mine.
+
+@monk | Brother Sen
+when ember-spirit
+A flame without a home becomes angry. You have given it one again.
+otherwise
+The books say that the flame was once a spirit of the mountain. The first elder asked it to stay.
+
+@books | Old Books
+otherwise
+"When its fire turns white, it gathers strength. Then keep your distance."
+"In its last anger, it calls smaller flames to its side."
+
+@sign-forest | Sign
+otherwise
+East: Whispering Forest. Do not leave the path at night.
+
+@sign-mine | Sign
+otherwise
+East, across the bridge: hunters' camp. North-east: old mine, closed.
+
+@ember-spirit | Ember Spirit
+otherwise
+The fire shrinks until only a small, warm flame is left.
+It settles in your hands. It wants to go home.
+> give ember
+> sound success
+> save

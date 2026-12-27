@@ -1,0 +1,25 @@
+title Grandmother Yuki's House
+theme house
+music village
+
+map
+############
+#..........#
+#...D.....E#
+#C......G..#
+#.....H....#
+#......F...#
+#..........#
+#I...A.....#
+#####B######
+end
+
+A spawn door up
+B portal village grandmother-house
+C prop bed
+D prop wardrobe
+E prop plant
+F prop table
+G person grandmother down
+H person cat right if cat-found
+I prop pot

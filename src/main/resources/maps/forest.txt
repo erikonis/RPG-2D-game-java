@@ -1,0 +1,82 @@
+title Whispering Forest
+theme forest
+music forest
+
+map
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTT..............TTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTT....Z.........TTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTT..G.....................~~~TTTTTTTTTTTTTTT............TTTT
+TTTTTT.................J......~~~TTTTTTTTTTTTTTT..........Z.TTTT
+TTTTTT..========..............~~~TTTTTTTTTTTTTTT...W.Z.a....TTTT
+TTTTTT..========.....Y........~~~TTTTTTTTTTTTTTT............TTTT
+TTTTTT........==.......Z.N....~~~T..............W....b......TTTT
+TTTTTT........==.M..........Z.~~~T......Z...................TTTT
+TTTTTTTTTTTTTT==.......Z......~~~~~............Y.V..QR..U...TTTT
+TTTTTTTTTTTTTT==..............~~~~~........Z.........S......TTTT
+TTTTTTTTTT....==..............~~~~~...M.......=========...Y.TTTT
+TTTTTTTTTT....==................~~~.........a.=========.....TTTT
+TTTTTTTTTT....==........Y.Y.O...~~~...........==........X.Y.TTTT
+TTTTTTTTTT....==.M..............~~~...........==............TTTT
+TTTTTTTTTT.M..==...........a....~~~.F.........==..Z.......TTTTTT
+TTTTTTTTTT....==................~~~...E..a....==..........TTTTTT
+T.............==........TT......~~~..D........==........Y.TTTTTT
+T.............==........TT..C...~~~...........==..........TTTTTT
+A=B=============........TT======___=============..a...Z.P.TTTTTT
+A===============........TT======___=============..........TTTTTT
+T.............==.a...Y..TT==....~~~W..TTTTTT..==....Z.....TTTTTT
+T...Y.......Y.==........TT==....~~~...TTTTTT..==........b.TTTTTT
+T.....Z.......==============....~~~...TTTTTT..==.....O....TTTTTT
+T...........Z.==============..Y.~~~...TTTTTT..==........Y.TTTTTT
+TTTTTTTTTT.................M....~~~..NTTTTTT..==..........TTTTTT
+TTTTTTTTTT........M.............~~~...TTTTTT..==..........TTTTTT
+TTTTTTTTTT...Z......Z.......Y...~~~TTTTT......=W....Y.....TTTTTT
+TTTTTTTTTT......................~~~TTTTT......==..........TTTTTT
+TTTTTTTTTTTT...............b....~~~TTTTT......==...Y.....ITTTTTT
+TTTTTTTTTTTT.........M..........~~~TTTTT..N.b.==..........TTTTTT
+TTTTTT..........M..a..........~~~~~TTTTT......==..a....P..TTTTTT
+TTTTTT.Y......................~~~~~TTTTT......==..........TTTTTT
+TTTTTT.......Z....Y.........O.~~~~~...........======......TTTTTT
+TTTTTT...M...........a........~~~.............======..Y...TTTTTT
+TTTTTT........Z........N......~~~...~~~.....Z.......L.....TTTTTT
+TTTTTT......................Z.~~~...~~~...................TTTTTT
+TTTTTT.................a......~~~...........N.Y..b.Z...K..TTTTTT
+TTTTTT.H.Y....................~~~........Y................TTTTTT
+TTTTTT.....N........TTTTTTTTTT~~~...Z.........Y.......Z...TTTTTT
+TTTTTT..............TTTTTTTTTT~~~.........................TTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT~~~TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+end
+
+A portal village east
+B spawn west right
+C prop sign + read sign-mine
+D person hunter left
+E prop stump
+F prop crate
+G person cat left if not cat-found
+H chest potion 1
+I chest gold 15
+J chest gold 10
+K chest gold-key
+L enemy cyclops
+M enemy slime
+N enemy mushroom
+O enemy bat
+P enemy skull
+Q prop mine
+R gate gold-key + portal cave entrance
+S spawn mine down
+U prop cliff
+V prop boulder
+W prop rock
+X prop statue + shrine
+Y prop fern
+Z prop grass
+a prop daisy
+b prop small-stump
