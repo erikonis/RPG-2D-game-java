@@ -2,6 +2,8 @@
 
 A top-down role-playing game in plain Java. It uses no game engine and no library, only what comes with the JDK.
 
+[Project page](https://erikonis.github.io/projects/java-rpg/) with a film and an explanation of how it works.
+
 ![The hero fights in the forest and against the Ember Spirit](docs/pictures/play.gif)
 
 The lantern of Willow Village has gone out. Something came out of the old mine and carried its flame away. The way to bring it back leads through a forest, past two locked gates and down to the spirit that guards it.
