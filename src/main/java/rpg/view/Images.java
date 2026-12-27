@@ -1,14 +1,11 @@
 package rpg.view;
 
+import java.awt.AlphaComposite;
+import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.UncheckedIOException;
 import java.util.HashMap;
 import java.util.Map;
-
-import javax.imageio.ImageIO;
 
 import rpg.Resources;
 
@@ -23,18 +20,7 @@ public final class Images {
 
     /** A picture by folder and name, for example "actors/slime". */
     public static BufferedImage get(String name) {
-        return FILES.computeIfAbsent(name, key -> {
-            try (InputStream stream = Resources.open("/" + key + ".png")) {
-                BufferedImage file = ImageIO.read(stream);
-                BufferedImage image = new BufferedImage(file.getWidth(), file.getHeight(), BufferedImage.TYPE_INT_ARGB);
-                Graphics2D g = image.createGraphics();
-                g.drawImage(file, 0, 0, null);
-                g.dispose();
-                return image;
-            } catch (IOException e) {
-                throw new UncheckedIOException(e);
-            }
-        });
+        return FILES.computeIfAbsent(name, key -> Resources.image("/" + key + ".png"));
     }
 
     /** One frame of a sheet with frames of equal size. */
@@ -54,13 +40,15 @@ public final class Images {
         return WHITE.computeIfAbsent(image, key -> tinted(key, 0xFFFFFF));
     }
 
+    /** The same shape in one colour. */
     static BufferedImage tinted(BufferedImage image, int rgb) {
         BufferedImage result = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_ARGB);
-        for (int y = 0; y < image.getHeight(); y++) {
-            for (int x = 0; x < image.getWidth(); x++) {
-                result.setRGB(x, y, image.getRGB(x, y) & 0xFF000000 | rgb);
-            }
-        }
+        Graphics2D g = result.createGraphics();
+        g.drawImage(image, 0, 0, null);
+        g.setComposite(AlphaComposite.SrcIn);
+        g.setColor(new Color(rgb));
+        g.fillRect(0, 0, image.getWidth(), image.getHeight());
+        g.dispose();
         return result;
     }
 }

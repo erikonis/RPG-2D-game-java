@@ -1,27 +1,26 @@
 package rpg.save;
 
 import java.io.IOException;
-import java.io.Reader;
-import java.io.Writer;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Properties;
 
 /** The preferences of the player. Every change is stored at once. */
 public final class Settings {
     public static final int LOUDEST = 10;
-    private final Path file;
+    private final TextFile file;
     private int sounds = 7;
     private int music = 5;
     private boolean fullScreen;
 
     public Settings(Path file) {
+        this(new DiskFile(file));
+    }
+
+    public Settings(TextFile file) {
         this.file = file;
-        if (!Files.isRegularFile(file)) return;
-        try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
-            Properties data = new Properties();
-            data.load(reader);
+        if (!file.exists()) return;
+        try {
+            Properties data = SaveFile.read(file);
             sounds = limited(Integer.parseInt(data.getProperty("sounds")));
             music = limited(Integer.parseInt(data.getProperty("music")));
             fullScreen = Boolean.parseBoolean(data.getProperty("full-screen"));
@@ -40,10 +39,7 @@ public final class Settings {
         data.setProperty("music", String.valueOf(music));
         data.setProperty("full-screen", String.valueOf(fullScreen));
         try {
-            Files.createDirectories(file.getParent());
-            try (Writer writer = Files.newBufferedWriter(file, StandardCharsets.UTF_8)) {
-                data.store(writer, "The Lost Lantern");
-            }
+            SaveFile.write(data, file);
         } catch (IOException e) {
             System.err.println("The settings could not be saved: " + e.getMessage());
         }

@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import rpg.Resources;
 import rpg.story.Conversation;
 import rpg.view.Images;
 import rpg.view.Text;
@@ -30,7 +31,7 @@ final class ConversationScreen extends Screen {
         this.world = world;
         this.conversation = conversation;
         String name = "faces/" + FACES.getOrDefault(conversation.person(), conversation.person());
-        this.face = ConversationScreen.class.getResource("/" + name + ".png") == null ? null : Images.get(name);
+        this.face = Resources.has("/" + name + ".png") ? Images.get(name) : null;
         for (String text : conversation.pages()) {
             List<String> lines = Text.wrap(text, face == null ? 280 : 236);
             for (int i = 0; i < lines.size(); i += LINES) pages.add(lines.subList(i, Math.min(lines.size(), i + LINES)));

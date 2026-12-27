@@ -1,13 +1,10 @@
 package rpg.save;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.Reader;
-import java.io.Writer;
+import java.io.StringReader;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.AtomicMoveNotSupportedException;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Properties;
@@ -23,14 +20,18 @@ import rpg.world.World;
  */
 public final class SaveFile {
     private static final String VERSION = "1";
-    private final Path file;
+    private final TextFile file;
 
     public SaveFile(Path file) {
+        this(new DiskFile(file));
+    }
+
+    public SaveFile(TextFile file) {
         this.file = file;
     }
 
     public boolean exists() {
-        return Files.isRegularFile(file);
+        return file.exists();
     }
 
     public void save(World world) throws IOException {
@@ -54,26 +55,26 @@ public final class SaveFile {
         }
         data.setProperty("flags", String.join(" ", world.flags()));
 
-        // Written beside the old file and moved over it, so a crash cannot leave half a file.
-        Files.createDirectories(file.getParent());
-        Path fresh = file.resolveSibling(file.getFileName() + ".new");
-        try (Writer writer = Files.newBufferedWriter(fresh, StandardCharsets.UTF_8)) {
-            data.store(writer, "The Lost Lantern");
-        }
-        try {
-            Files.move(fresh, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
-        } catch (AtomicMoveNotSupportedException e) {
-            Files.move(fresh, file, StandardCopyOption.REPLACE_EXISTING);
-        }
+        write(data, file);
+    }
+
+    static void write(Properties data, TextFile file) throws IOException {
+        ByteArrayOutputStream text = new ByteArrayOutputStream();
+        data.store(text, "The Lost Lantern");
+        file.write(text.toString(StandardCharsets.ISO_8859_1));
+    }
+
+    static Properties read(TextFile file) throws IOException {
+        Properties data = new Properties();
+        data.load(new StringReader(file.read()));
+        return data;
     }
 
     /** The saved game, or nothing if there is none or if the file is damaged. */
     public Optional<World> load(long seed) {
         if (!exists()) return Optional.empty();
-        Properties data = new Properties();
-        try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
-            data.load(reader);
-            return Optional.of(restore(data, seed));
+        try {
+            return Optional.of(restore(read(file), seed));
         } catch (IOException | RuntimeException e) {
             System.err.println("The saved game cannot be read: " + e.getMessage());
             return Optional.empty();

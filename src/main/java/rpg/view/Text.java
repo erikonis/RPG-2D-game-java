@@ -7,6 +7,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import rpg.Resources;
+
 /** Writes with the pixel font of the game. Every letter takes only the width it needs. */
 public final class Text {
     public static final int LINE = 10;
@@ -23,31 +25,27 @@ public final class Text {
     private static final int[] WIDTH = new int[127];
 
     static {
-        BufferedImage font = Images.get("ui/font");
+        // Two rows of digits: where each letter begins in its cell, and how wide it is.
+        List<String> sizes = Resources.lines("/ui/font.txt");
         for (char c = '!'; c < 127; c++) {
-            int left = SIZE;
-            int right = -1;
-            for (int y = 0; y < SIZE; y++) {
-                for (int x = 0; x < SIZE; x++) {
-                    if (font.getRGB(cellX(c) + x, cellY(c) + y) >>> 24 == 0) continue;
-                    left = Math.min(left, x);
-                    right = Math.max(right, x);
-                }
-            }
-            LEFT[c] = Math.min(left, right + 1);
-            WIDTH[c] = Math.max(0, right - left + 1);
+            LEFT[c] = sizes.get(0).charAt(c - '!') - '0';
+            WIDTH[c] = sizes.get(1).charAt(c - '!') - '0';
         }
     }
 
     private Text() {
     }
 
-    private static int cellX(char c) {
+    static int cellX(char c) {
         return (c - ' ') % COLUMNS * SIZE;
     }
 
-    private static int cellY(char c) {
+    static int cellY(char c) {
         return (c - ' ') / COLUMNS * SIZE;
+    }
+
+    static int left(char c) {
+        return LEFT[c];
     }
 
     public static int width(String text) {
