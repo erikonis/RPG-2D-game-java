@@ -77,6 +77,8 @@ final class Page {
         game.update();
         fit();
         label.setInnerText("Click to play");
+        // Another page can start the game with its own button and the address lost-lantern/#play.
+        if ("#play".equals(Window.current().getLocation().getHash())) canvas.focus();
         cover.removeAttribute("disabled");
     }
 
