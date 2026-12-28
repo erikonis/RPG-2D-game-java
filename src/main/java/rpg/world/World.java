@@ -26,6 +26,8 @@ public final class World {
     private Level level;
     private long steps;
     private boolean onPortal;
+    /** Whether the player stands on a way out that was closed when they came. */
+    private boolean refused;
 
     public World(long seed) {
         random = new Random(seed);
@@ -67,8 +69,29 @@ public final class World {
             if (intent.interact()) act();
         }
         for (Entity entity : level.entities()) if (!entity.isRemoved()) entity.update(this);
+        separate();
         level.settle();
         usePortals();
+    }
+
+    /** Nobody stands on somebody else. Ordinary enemies give way to the player, and the player to a boss. */
+    private void separate() {
+        List<Enemy> enemies = new ArrayList<>();
+        for (Entity entity : level.entities()) if (entity instanceof Enemy enemy && enemy.takesSpace()) enemies.add(enemy);
+        for (int i = 0; i < enemies.size(); i++) {
+            Enemy enemy = enemies.get(i);
+            for (Enemy other : enemies.subList(i + 1, enemies.size())) {
+                other.giveWay(level, enemy, other.type.boss ? 0 : enemy.type.boss ? 1 : 0.5);
+                enemy.giveWay(level, other, 1);
+            }
+            // A roll leads through between the enemies.
+            if (!player.isAlive() || player.rolling() > 0) continue;
+            Creature first = enemy.type.boss ? player : enemy;
+            Creature second = enemy.type.boss ? enemy : player;
+            first.giveWay(level, second, 1);
+            // With a wall behind the first one, the other has to move.
+            if (first.gapTo(second) < -3) second.giveWay(level, first, 1);
+        }
     }
 
     private void act() {
@@ -95,9 +118,11 @@ public final class World {
     private void usePortals() {
         for (Portal portal : level.portals()) {
             if (!portal.box().overlaps(player.box())) continue;
-            if (onPortal || !player.isAlive()) return;
+            boolean opened = refused && !level.isSealed();
+            if (onPortal && !opened || !player.isAlive()) return;
             onPortal = true;
-            if (level.isSealed()) {
+            refused = level.isSealed();
+            if (refused) {
                 message("The way is closed by fire!");
                 return;
             }
@@ -106,6 +131,7 @@ public final class World {
             return;
         }
         onPortal = false;
+        refused = false;
     }
 
     public void give(Item item, int count) {

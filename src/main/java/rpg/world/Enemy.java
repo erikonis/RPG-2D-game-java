@@ -28,7 +28,7 @@ public final class Enemy extends Creature {
         if (warning > 0) warning--;
         mind.think(this, world);
         Player player = world.player();
-        if (touch().overlaps(player.box())) player.hurt(world, type.damage, x, y, false);
+        if (gapTo(player) < 1.5) player.hurt(world, type.damage, x, y, false);
     }
 
     /** The area that a weapon can hit. It covers the visible figure, not only its feet. */
@@ -36,15 +36,35 @@ public final class Enemy extends Creature {
         return Box.around(x, y - height * 0.4, width + 4, height + 8);
     }
 
-    private Box touch() {
-        return box().grown(1);
+    @Override
+    protected double radius() {
+        return type.boss ? 22 : super.radius();
+    }
+
+    @Override
+    protected double lift() {
+        // The Ember Spirit is tall. Whoever stands behind it has to remain visible.
+        return type.boss ? 8 : 0;
+    }
+
+    /** Bats dive through others, everybody else stands beside them. */
+    boolean takesSpace() {
+        return isAlive() && !isRemoved() && type != EnemyType.BAT;
+    }
+
+    /** Whether the figure is white for a moment, because it was hit. */
+    public boolean isStruck() {
+        return protectedFor > (type.boss ? 14 : 10) - 4;
     }
 
     @Override
     protected boolean canStandAt(Level level, double dx, double dy) {
-        if (!type.flies) return super.canStandAt(level, dx, dy);
-        // Flying enemies cross water, but no walls or trees.
         Box next = box().moved(dx, dy);
+        for (Portal portal : level.portals()) if (portal.box().overlaps(next)) return false;
+        if (!type.flies) return super.canStandAt(level, dx, dy);
+        // The Ember Spirit is above the graves, but stays completely inside the walls.
+        if (type.boss) return !level.touchesWall(next);
+        // Flying enemies cross water, but no walls or trees.
         int column = Level.cell(next.x() + next.width() / 2);
         int row = Level.cell(next.y() + next.height() / 2);
         return !level.isBlocked(column, row) || level.ground(column, row) == Ground.WATER;

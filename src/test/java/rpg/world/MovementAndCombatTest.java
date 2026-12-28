@@ -155,4 +155,51 @@ class MovementAndCombatTest {
     void thereIsNoWayIntoAWall() {
         assertTrue(Pathfinder.find(world.level(), 4, 4, 0, 0, 1000).isEmpty());
     }
+
+    @Test
+    void nobodyStandsOnSomebodyElse() {
+        for (EnemyType type : new EnemyType[] {EnemyType.SLIME, EnemyType.FLAME, EnemyType.CYCLOPS, EnemyType.EMBER_SPIRIT}) {
+            emptyRoom();
+            Enemy first = enemy(type, 40, 0);
+            Enemy second = enemy(EnemyType.SLIME, -40, 10);
+            double side = Math.PI / 4;
+            for (int i = 0; i < 400; i++) {
+                player.heal(100);
+                // The player walks in circles, right through the middle of the room.
+                run(1, Intent.move(Math.cos(i * 0.02 + side), Math.sin(i * 0.02 + side)));
+                if (i < 60) continue;
+                assertTrue(first.gapTo(player) > -4, type + " and player " + first.gapTo(player) + " in step " + i);
+                assertTrue(second.gapTo(first) > -4, type + " and slime " + second.gapTo(first) + " in step " + i);
+            }
+        }
+    }
+
+    @Test
+    void enemiesDoNotStandInAWayOut() {
+        world.enter("crypt", "entrance");
+        Enemy boss = (Enemy) world.level().entities().stream().filter(e -> e instanceof Enemy).findFirst().orElseThrow();
+        Portal way = world.level().portals().stream().filter(p -> p.level().equals("cave")).findFirst().orElseThrow();
+        for (int i = 0; i < 1500; i++) {
+            player.heal(100);
+            player.x = way.box().x() + way.box().width() / 2;
+            player.y = way.box().y() - 6;
+            run(1, Intent.NONE);
+            assertFalse(boss.box().overlaps(way.box()), "in step " + i);
+        }
+    }
+
+    @Test
+    void aClosedWayOpensForWhoeverStandsOnIt() {
+        world.enter("crypt", "entrance");
+        Enemy boss = (Enemy) world.level().entities().stream().filter(e -> e instanceof Enemy).findFirst().orElseThrow();
+        run(1, Intent.NONE);
+        Portal way = world.level().portals().stream().filter(p -> p.level().equals("forest")).findFirst().orElseThrow();
+        player.x = way.box().x() + way.box().width() / 2;
+        player.y = way.box().y() + way.box().height() / 2;
+        run(1, Intent.NONE);
+        assertEquals("crypt", world.level().id, "The way is closed");
+        boss.hurt(world, 1000, boss.x, boss.y);
+        run(2, Intent.NONE);
+        assertEquals("forest", world.level().id);
+    }
 }

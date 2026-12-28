@@ -93,6 +93,16 @@ public final class Level {
         return false;
     }
 
+    /** Like {@link #touchesBlocked}, but only for the ground, without the things on it. */
+    boolean touchesWall(Box area) {
+        for (int row = cell(area.y()); row <= cell(area.y() + area.height() - 0.001); row++) {
+            for (int column = cell(area.x()); column <= cell(area.x() + area.width() - 0.001); column++) {
+                if (!contains(column, row) || ground[row][column].solid) return true;
+            }
+        }
+        return false;
+    }
+
     /** Whether nothing unmoving stands between two points. */
     public boolean canSee(double fromX, double fromY, double toX, double toY) {
         int steps = (int) (Math.hypot(toX - fromX, toY - fromY) / 4) + 1;

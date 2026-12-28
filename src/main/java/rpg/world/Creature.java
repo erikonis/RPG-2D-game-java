@@ -54,6 +54,36 @@ public abstract class Creature extends Entity {
         return level.isFree(box().moved(dx, dy), this);
     }
 
+    /** Creatures stand on circles that do not overlap. This is the radius. */
+    protected double radius() {
+        return width / 2;
+    }
+
+    /** How far the middle of the circle is above the position. */
+    protected double lift() {
+        return 0;
+    }
+
+    /** The space between the circles of two creatures, negative if they overlap. */
+    double gapTo(Creature other) {
+        return Math.hypot(other.x - x, other.y - other.lift() - y + lift()) - radius() - other.radius();
+    }
+
+    /** Moves away from another creature, at most as fast as a roll, until they stand beside each other. */
+    void giveWay(Level level, Creature other, double share) {
+        double gap = gapTo(other);
+        if (gap >= 0 || share == 0) return;
+        double dx = x - other.x;
+        double dy = y - lift() - other.y + other.lift();
+        double length = Math.hypot(dx, dy);
+        if (length < 0.01) {
+            dx = length = 1;
+            dy = 0;
+        }
+        double way = Math.min(3, -gap) * share;
+        step(level, dx / length * way, dy / length * way);
+    }
+
     protected void push(double fromX, double fromY, double strength) {
         double dx = x - fromX;
         double dy = y - fromY;

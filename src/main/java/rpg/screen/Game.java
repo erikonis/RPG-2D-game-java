@@ -78,7 +78,12 @@ public final class Game {
     }
 
     public void startNew() {
-        play(World.start(System.nanoTime()));
+        startNew(System.nanoTime());
+    }
+
+    /** The same seed and the same keys always lead to the same game. */
+    public void startNew(long seed) {
+        play(World.start(seed));
     }
 
     /** Continues the saved game, if there is one that can be read. */
