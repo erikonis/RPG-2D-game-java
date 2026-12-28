@@ -61,6 +61,7 @@ final class Page {
     Page() {
         // A browser only allows the change to full screen after a key or a click.
         if (game.isFullScreen()) game.toggleFullScreen();
+        game.controls.setTouch(isTouchScreen());
         listenToKeys();
         listenToTouch();
         cover.onClick(e -> canvas.focus());
@@ -77,10 +78,14 @@ final class Page {
         Window.current().addEventListener("resize", e -> fit());
         game.update();
         fit();
-        label.setInnerText("Click to play");
+        label.setInnerText(invitation("play"));
         // Another page can start the game with its own button and the address lost-lantern/#play.
         if ("#play".equals(Window.current().getLocation().getHash())) canvas.focus();
         cover.removeAttribute("disabled");
+    }
+
+    private static String invitation(String to) {
+        return (isTouchScreen() ? "Tap to " : "Click to ") + to;
     }
 
     private void listenToKeys() {
@@ -90,6 +95,7 @@ final class Page {
             // Otherwise the page would scroll.
             e.preventDefault();
             audio.wake();
+            game.controls.setTouch(false);
             if (!e.isRepeat()) game.controls.press(action);
         });
         canvas.addEventListener("keyup", (EventListener<KeyboardEvent>) e -> {
@@ -108,6 +114,7 @@ final class Page {
             if (button == null) continue;
             button.addEventListener("pointerdown", e -> {
                 canvas.focus();
+                game.controls.setTouch(true);
                 game.controls.press(action);
             });
             for (String end : new String[] {"pointerup", "pointercancel"}) {
@@ -120,6 +127,7 @@ final class Page {
         HTMLElement pad = document.getElementById("pad");
         pad.addEventListener("pointerdown", (EventListener<MouseEvent>) e -> {
             canvas.focus();
+            game.controls.setTouch(true);
             steer(directions(pad, e));
         });
         // A finger that touches the pad keeps sending its movements there, also beyond the edge.
@@ -169,7 +177,7 @@ final class Page {
         game.pause();
         audio.sleep();
         show();
-        label.setInnerText("Click to continue");
+        label.setInnerText(invitation("continue"));
         cover.removeAttribute("hidden");
     }
 
@@ -255,6 +263,10 @@ final class Page {
             element.style.width = width + 'px';
             element.style.height = height + 'px';""")
     private static native void place(HTMLElement element, double left, double top, double width, double height);
+
+    /** The same condition under which index.html shows the buttons. */
+    @JSBody(script = "return matchMedia('(hover: none) and (pointer: coarse)').matches;")
+    private static native boolean isTouchScreen();
 
     @JSBody(script = "return document.hidden;")
     private static native boolean isHidden();

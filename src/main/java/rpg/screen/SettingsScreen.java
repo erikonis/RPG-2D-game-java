@@ -44,9 +44,12 @@ final class SettingsScreen extends Screen {
     @Override
     void draw(Graphics2D g) {
         Panel.dim(g, 150);
-        Panel.draw(g, 72, 14, 240, 188);
+        // The buttons on a touch screen carry their names, so that the list of the keys is not needed.
+        boolean touch = game.controls.isTouch();
+        Panel.draw(g, 72, 14, 240, touch ? 92 : 188);
         Text.centred(g, "Settings", Game.WIDTH / 2, 24, Text.GOLD);
         menu.draw(g, Game.WIDTH / 2, 42);
+        if (touch) return;
         for (int i = 0; i < KEYS.length; i++) {
             Text.draw(g, KEYS[i][0], 104, 106 + i * Text.LINE, Text.MUTED);
             // In a page the tab key leads out of the game, as everywhere in a browser.
