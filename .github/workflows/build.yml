@@ -8,7 +8,11 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        system: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.system }}
     permissions:
       contents: write
     steps:
@@ -19,13 +23,15 @@ jobs:
           java-version: 21
           cache: maven
       - name: Compile, test and package
+        shell: bash
         run: ./mvnw --batch-mode package
       - uses: actions/upload-artifact@v4
+        if: matrix.system == 'ubuntu-latest'
         with:
           name: lost-lantern
           path: target/lost-lantern.jar
       - name: Publish the file of a new version
-        if: startsWith(github.ref, 'refs/tags/')
+        if: matrix.system == 'ubuntu-latest' && startsWith(github.ref, 'refs/tags/')
         run: gh release create "$GITHUB_REF_NAME" target/lost-lantern.jar --title "The Lost Lantern $GITHUB_REF_NAME" --generate-notes
         env:
           GH_TOKEN: ${{ github.token }}
