@@ -57,6 +57,9 @@ public final class WorldView {
     private int cameraY;
     private int shake;
     private long time;
+    private long lastStep;
+    /** Whether the world stands still, for example during a conversation. */
+    private boolean still;
 
     public WorldView(int width, int height) {
         this(width, height, true);
@@ -83,6 +86,8 @@ public final class WorldView {
     /** Moves the effects, which continue while the world stands still. */
     public void update(World world) {
         time++;
+        still = world.steps() == lastStep;
+        lastStep = world.steps();
         particles.update();
         if (shake > 0) shake--;
         String theme = world.level().theme;
@@ -269,7 +274,7 @@ public final class WorldView {
 
     /** After harm the player flickers, but can always be seen. */
     private void hurtOrWhole(Graphics2D g, Player player) {
-        boolean pale = player.isAlive() && player.isProtected() && player.rolling() == 0 && player.age() % 10 < 5;
+        boolean pale = !still && player.isAlive() && player.isProtected() && player.rolling() == 0 && player.age() % 10 < 5;
         Composite before = g.getComposite();
         if (pale) g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.45f));
         player(g, player);

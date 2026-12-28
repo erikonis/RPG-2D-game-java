@@ -53,10 +53,10 @@ The same classes also run in a web page, without a server program and without Ja
 The folder `browser/target/lost-lantern` then contains the whole page, about 2.4 MB. Any web server can deliver it, for example `python3 -m http.server -d browser/target/lost-lantern`. It does not work when the file is opened directly, because browsers then refuse to load the maps and pictures. To put it into another page:
 
 ```html
-<iframe src="lost-lantern/" title="The Lost Lantern" allow="fullscreen" style="width: 100%; aspect-ratio: 700 / 442; border: 0"></iframe>
+<iframe src="lost-lantern/" title="The Lost Lantern" allow="fullscreen; gamepad" style="width: 100%; aspect-ratio: 700 / 442; border: 0"></iframe>
 ```
 
-With the address `lost-lantern/#play` the game starts without a further click, for example after a button of the other page. The game pauses when it loses the focus or when the tab is hidden. The browser keeps the saved game. Phones get buttons on the screen.
+With the address `lost-lantern/#play` the game starts without a further click, for example after a button of the other page. The game pauses when it loses the focus or when the tab is hidden. The browser keeps the saved game. Phones get buttons on the screen, and a gamepad with the usual layout works as well: stick or cross to move, lower button to use, left to attack, right to roll, upper to drink, shoulders for inventory and map, start for pause. It was tested only with a simulated gamepad. In another page it needs `allow="fullscreen; gamepad"`.
 
 ## What is in it
 

@@ -51,6 +51,7 @@ final class Page {
     private final BufferedImage picture = new BufferedImage(Game.WIDTH, Game.HEIGHT, BufferedImage.TYPE_INT_RGB);
     private final WebAudio audio = new WebAudio();
     private final Game game = new Game(audio, new StoredText("lost-lantern/saved-game"), new StoredText("lost-lantern/settings"));
+    private final Pad pad = new Pad(game.controls);
     private boolean active;
     private boolean scheduled;
     private boolean fullScreen;
@@ -189,6 +190,7 @@ final class Page {
     private void frame(double now) {
         scheduled = false;
         if (!active) return;
+        pad.read();
         double elapsed = last == 0 ? STEP : now - last;
         last = now;
         // On a screen with about 60 pictures per second, each one shows exactly one step. This looks smoothest.
