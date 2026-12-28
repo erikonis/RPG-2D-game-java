@@ -26,7 +26,7 @@ On a computer with Java 17 or newer, download `lost-lantern.jar` from the [lates
 java -jar target/lost-lantern.jar
 ```
 
-On Windows, use `mvnw.cmd package` for the first line. The game is a single file. It was tested on Linux; Windows and macOS have the same Java, but nobody has tried them yet.
+On Windows, use `mvnw.cmd package` for the first line. The game is a single file. It was played on Linux. On Windows and macOS, the automatic tests pass, among them a complete game played by a bot.
 
 | Key | Action |
 | --- | --- |
