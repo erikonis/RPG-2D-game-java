@@ -1,13 +1,12 @@
 package rpg.save;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.StringReader;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Properties;
+import java.util.TreeSet;
 
 import rpg.item.Inventory;
 import rpg.item.Item;
@@ -58,10 +57,13 @@ public final class SaveFile {
         write(data, file);
     }
 
+    /** The values are words and numbers, so nothing in them needs a special notation. */
     static void write(Properties data, TextFile file) throws IOException {
-        ByteArrayOutputStream text = new ByteArrayOutputStream();
-        data.store(text, "The Lost Lantern");
-        file.write(text.toString(StandardCharsets.ISO_8859_1));
+        StringBuilder text = new StringBuilder("#The Lost Lantern\n");
+        for (String key : new TreeSet<>(data.stringPropertyNames())) {
+            text.append(key).append('=').append(data.getProperty(key)).append('\n');
+        }
+        file.write(text.toString());
     }
 
     static Properties read(TextFile file) throws IOException {

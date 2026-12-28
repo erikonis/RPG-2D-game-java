@@ -70,6 +70,18 @@ class SaveFileTest {
     }
 
     @Test
+    void aFileOfTheFirstReleaseStillLoads() throws IOException {
+        Path path = folder.resolve("saved.txt");
+        Files.writeString(path, "#The Lost Lantern\n#Mon Dec 28 00\\:00\\:00 EET 2026\nversion=1\nlevel=village\nx=90.5\ny=400.0\n"
+                + "health=12\nextra-health=0\nexperience=0\nrank=1\ngold=8\nsteps=900\nweapon=\nshield=\n"
+                + "flags=chest\\:village\\:4,27 met-elder\n");
+        World loaded = new SaveFile(path).load(1).orElseThrow();
+        assertTrue(loaded.hasFlag("chest:village:4,27"));
+        assertTrue(loaded.hasFlag("met-elder"));
+        assertEquals(8, loaded.player().inventory.gold());
+    }
+
+    @Test
     void settingsAreKeptAndLimited() {
         Path path = folder.resolve("settings.txt");
         Settings settings = new Settings(path);
