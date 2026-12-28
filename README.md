@@ -38,6 +38,22 @@ On Windows, use `mvnw.cmd package` for the first line. The game is a single file
 
 The game saves at doors, chests and statues, and when you close the window. The saved game and the settings are in the folder `.lost-lantern` in your home directory.
 
+### In the browser
+
+The same classes also run in a web page, without a server program and without Java:
+
+```sh
+./mvnw -f browser/pom.xml package
+```
+
+The folder `browser/target/lost-lantern` then contains the whole page, about 2.4 MB. Any web server can deliver it, for example `python3 -m http.server -d browser/target/lost-lantern`. It does not work when the file is opened directly, because browsers then refuse to load the maps and pictures. To put it into another page:
+
+```html
+<iframe src="lost-lantern/" title="The Lost Lantern" allow="fullscreen" style="width: 100%; aspect-ratio: 700 / 442; border: 0"></iframe>
+```
+
+The game pauses when it loses the focus or when the tab is hidden. The browser keeps the saved game. Phones get buttons on the screen.
+
 ## What is in it
 
 - Seven connected maps: a village with three houses, a forest, a mine and the hall of the spirit
@@ -81,6 +97,16 @@ Some decisions behind it:
 - **Paths around obstacles.** An enemy that loses sight of the hero follows with the A* algorithm.
 - **Borders of paths and lakes.** Which of 47 pictures a cell needs follows from its eight neighbours, so the maps only say where the water is.
 
+### The version for the browser
+
+[TeaVM](https://teavm.org) translates the compiled classes into JavaScript. The folder [`browser`](browser) contains only what a browser does differently:
+
+- [`rpg.browser.awt`](browser/src/main/java/rpg/browser/awt) is the small part of `java.awt` that the game uses, drawn on a canvas. The compiler puts it in the place of the original, so the drawing code of the game is the same.
+- [`Page`](browser/src/main/java/rpg/browser/Page.java) replaces the window, [`WebAudio`](browser/src/main/java/rpg/browser/WebAudio.java) the speakers and [`StoredText`](browser/src/main/java/rpg/browser/StoredText.java) the files on the disk.
+- The music and sounds are the same recordings as Ogg Vorbis, made with `ffmpeg -i name.wav -map_metadata -1 -c:a libvorbis -q:a 1 name.ogg`.
+
+The rules are the same, but a game with the same seed does not run the same way in both versions. TeaVM draws whole random numbers with another method, and where two paths are equally short its queue may prefer the other one. With the methods of the JDK in both places, 30 games played by the bot ended exactly alike.
+
 ## Tests
 
 `./mvnw test` runs them. One test plays the whole story: a [bot](src/test/java/rpg/Bot.java) finds its way, talks, fights and lights the lantern. Others check that every place on every map can be reached, that every condition in the story can come true, and that a saved game continues as it was.
@@ -92,3 +118,5 @@ I started this project in June 2025, after my first year of computer science, to
 ## Credits
 
 Graphics, music and sounds come from the [Ninja Adventure Asset Pack](https://pixel-boy.itch.io/ninja-adventure-asset-pack) by Pixel-boy and AAA, released under [CC0](src/main/resources/LICENSE-graphics-and-sound.txt). Some letters of the font were redrawn to be easier to read.
+
+The version for the browser contains parts of TeaVM by Alexey Andreev, released under the [Apache License 2.0](browser/src/main/page/LICENSE-TeaVM.txt).
