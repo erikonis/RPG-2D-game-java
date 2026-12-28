@@ -134,7 +134,7 @@ public final class WorldView {
         for (Entity entity : level.entities()) {
             if (visible(entity)) layers.add(new Layer(entity.baseline(), () -> entity(g, world, entity)));
         }
-        if (withPlayer) layers.add(new Layer(world.player().baseline(), () -> player(g, world.player())));
+        if (withPlayer) layers.add(new Layer(world.player().baseline(), () -> hurtOrWhole(g, world.player())));
         layers.sort(Comparator.comparingDouble(Layer::baseline));
         for (Layer layer : layers) layer.drawing.run();
 
@@ -145,8 +145,11 @@ public final class WorldView {
 
     private void placeCamera(World world) {
         Level level = world.level();
+        // The hall of the boss has some room around it, so that neither the boss nor its bar covers the other.
+        int above = level.theme.equals("crypt") ? 24 : 0;
+        int below = level.theme.equals("crypt") ? 34 : 0;
         cameraX = camera(world.player().x, width, level.columns * CELL);
-        cameraY = camera(world.player().y - 6, height, level.rows * CELL);
+        cameraY = camera(world.player().y - 6 + above, height, above + level.rows * CELL + below) - above;
         if (shake > 0) {
             int force = Math.min(3, 1 + shake / 8);
             cameraX += random.nextInt(2 * force + 1) - force;
@@ -240,7 +243,7 @@ public final class WorldView {
     }
 
     private void enemy(Graphics2D g, Enemy enemy, int x, int y) {
-        boolean flash = enemy.isProtected() && enemy.age() % 6 < 3 || enemy.isWarning() && enemy.age() % 8 < 4;
+        boolean flash = enemy.isStruck() || enemy.isWarning() && enemy.age() % 8 < 4;
         if (enemy.type == EnemyType.EMBER_SPIRIT) {
             BufferedImage image = Images.frame("actors/ember-idle", enemy.age() / 7 % 5, 0, 50, 50);
             int hover = (int) Math.round(Math.sin(enemy.age() * 0.07) * 2);
@@ -264,6 +267,15 @@ public final class WorldView {
         }
     }
 
+    /** After harm the player flickers, but can always be seen. */
+    private void hurtOrWhole(Graphics2D g, Player player) {
+        boolean pale = player.isAlive() && player.isProtected() && player.rolling() == 0 && player.age() % 10 < 5;
+        Composite before = g.getComposite();
+        if (pale) g.setComposite(AlphaComposite.getInstance(AlphaComposite.SRC_OVER, 0.45f));
+        player(g, player);
+        g.setComposite(before);
+    }
+
     private void player(Graphics2D g, Player player) {
         int x = (int) Math.round(player.x);
         int y = (int) Math.round(player.y);
@@ -273,7 +285,6 @@ public final class WorldView {
             g.drawImage(Images.frame("actors/hero-dead", 0, 0, 32, 32), x - 16, y - 20, null);
             return;
         }
-        if (player.isProtected() && player.rolling() == 0 && player.age() % 8 < 4) return;
         BufferedImage image;
         if (player.rolling() > 0) {
             image = Images.frame("actors/hero-roll", column, (Player.ROLL_STEPS - player.rolling()) / 3 % 3, 32, 32);
