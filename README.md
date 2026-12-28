@@ -56,7 +56,7 @@ The folder `browser/target/lost-lantern` then contains the whole page, about 2.4
 <iframe src="lost-lantern/" title="The Lost Lantern" allow="fullscreen" style="width: 100%; aspect-ratio: 700 / 442; border: 0"></iframe>
 ```
 
-The game pauses when it loses the focus or when the tab is hidden. The browser keeps the saved game. Phones get buttons on the screen.
+With the address `lost-lantern/#play` the game starts without a further click, for example after a button of the other page. The game pauses when it loses the focus or when the tab is hidden. The browser keeps the saved game. Phones get buttons on the screen.
 
 ## What is in it
 
