@@ -6,7 +6,7 @@
 
   <groupId>io.github.erikonis</groupId>
   <artifactId>lost-lantern-browser</artifactId>
-  <version>1.0.0</version>
+  <version>1.1.0</version>
   <name>The Lost Lantern in the browser</name>
   <description>Compiles the same classes as the desktop game to JavaScript. The result is a folder of plain files.</description>
 
