@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A small adventure written in plain Java, compiled to JavaScript.">
+<title>The Lost Lantern</title>
+<link rel="icon" href="items/katana.png">
+<style>
+html, body { height: 100%; margin: 0; }
+body { display: flex; flex-direction: column; background: #141b1b; color: #a9a1b5; font: 13px/18px system-ui, sans-serif; }
+#stage { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+#game { position: absolute; outline: none; }
+#cover { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; background: rgb(20 27 27 / .45); cursor: pointer; }
+#cover span { position: absolute; left: 50%; top: 66%; width: max-content; max-width: 80%; box-sizing: border-box; padding: 6px 18px; transform: translateX(-50%); border: 2px solid #ffaa5e; border-radius: 6px; background: #33293b; color: #fff6e8; font: 600 18px/1.4 system-ui, sans-serif; }
+#cover[hidden] { display: none; }
+#cover:focus-visible { outline: 3px solid #ffc45a; outline-offset: -6px; }
+p { margin: 0; padding: 3px 8px; text-align: center; }
+p a { color: inherit; }
+#touch { display: none; justify-content: space-between; align-items: center; padding: 8px 16px 12px; touch-action: none; user-select: none; -webkit-user-select: none; }
+#pad { width: 144px; height: 144px; fill: #ffc45a; touch-action: none; }
+#pad circle { fill: #33293b; }
+#keys { display: grid; grid-template-columns: repeat(3, 60px); gap: 8px; }
+#keys div { display: grid; place-items: center; height: 42px; border-radius: 10px; background: #33293b; color: #fff6e8; touch-action: none; }
+#keys .main { background: #934f3c; }
+#keys [data-action=ATTACK] { grid-column: -2; }
+@media (hover: none) and (pointer: coarse) {
+  #touch { display: flex; }
+  #help { display: none; }
+}
+@media (hover: none) and (pointer: coarse) and (orientation: landscape) {
+  #touch { position: fixed; inset: auto 0 0; pointer-events: none; opacity: .75; }
+  #pad, #keys { pointer-events: auto; }
+  #keys { grid-template-columns: repeat(2, 56px); }
+  #credits { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" tabindex="-1" role="img" aria-label="The Lost Lantern, a role-playing game seen from above"></canvas>
+  <button id="cover" disabled><span>Loading</span></button>
+</div>
+<div id="touch">
+  <svg id="pad" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="50"/>
+    <path d="M50 10 62 28H38zM50 90 62 72H38zM10 50 28 38V62zM90 50 72 38V62z"/>
+  </svg>
+  <div id="keys">
+    <div data-action="INVENTORY">Items</div><div data-action="MAP">Map</div><div data-action="BACK">Menu</div>
+    <div data-action="DRINK">Potion</div><div data-action="ROLL">Roll</div><div data-action="USE" class="main">Use</div>
+    <div data-action="ATTACK" class="main">Attack</div>
+  </div>
+</div>
+<p id="help">Move: arrows or WASD. Attack: Space. Use: E. Roll: Shift. Potion: Q. Items: I. Map: M. Pause: Esc.</p>
+<p id="credits">Graphics, music and sounds: <a href="https://pixel-boy.itch.io/ninja-adventure-asset-pack" target="_blank" rel="noopener">Ninja Adventure</a> by Pixel-boy and AAA (CC0)</p>
+<script src="lost-lantern.js"></script>
+<script>main()</script>
+</body>
+</html>
