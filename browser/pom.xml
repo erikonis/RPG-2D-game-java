@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>io.github.erikonis</groupId>
+  <artifactId>lost-lantern-browser</artifactId>
+  <version>1.0.0</version>
+  <name>The Lost Lantern in the browser</name>
+  <description>Compiles the same classes as the desktop game to JavaScript. The result is a folder of plain files.</description>
+
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <teavm.version>0.17.1</teavm.version>
+    <page>${project.build.directory}/lost-lantern</page>
+    <game>${project.basedir}/../src/main</game>
+  </properties>
+
+  <!-- TeaVM translates Java into JavaScript. Its parts are needed for the build only. -->
+  <dependencies>
+    <dependency>
+      <groupId>org.teavm</groupId>
+      <artifactId>teavm-classlib</artifactId>
+      <version>${teavm.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.teavm</groupId>
+      <artifactId>teavm-jso-apis</artifactId>
+      <version>${teavm.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.teavm</groupId>
+      <artifactId>teavm-extension-spi</artifactId>
+      <version>${teavm.version}</version>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.teavm</groupId>
+      <artifactId>teavm-core</artifactId>
+      <version>${teavm.version}</version>
+      <scope>provided</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>build-helper-maven-plugin</artifactId>
+        <version>3.6.1</version>
+        <executions>
+          <execution>
+            <id>the-game-itself</id>
+            <phase>generate-sources</phase>
+            <goals><goal>add-source</goal></goals>
+            <configuration>
+              <sources><source>${game}/java</source></sources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.13.0</version>
+      </plugin>
+      <plugin>
+        <groupId>org.teavm</groupId>
+        <artifactId>teavm-maven-plugin</artifactId>
+        <version>${teavm.version}</version>
+        <executions>
+          <execution>
+            <phase>prepare-package</phase>
+            <goals><goal>compile</goal></goals>
+            <configuration>
+              <mainClass>rpg.Main</mainClass>
+              <targetDirectory>${page}</targetDirectory>
+              <targetFileName>lost-lantern.js</targetFileName>
+              <optimizationLevel>FULL</optimizationLevel>
+              <transformers>
+                <transformer>rpg.browser.OpaqueColours</transformer>
+              </transformers>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <version>3.2.0</version>
+        <executions>
+          <execution>
+            <id>page</id>
+            <phase>prepare-package</phase>
+            <goals><goal>run</goal></goals>
+            <configuration>
+              <target>
+                <copy todir="${page}">
+                  <fileset dir="${game}/resources" excludes="**/*.wav"/>
+                  <fileset dir="src/main/page"/>
+                </copy>
+                <!-- The page loads the files of this list before the game starts. Music follows when it is played. -->
+                <fileset id="files" dir="${page}" includes="*/*.png,*/*.txt,sounds/*.ogg"/>
+                <pathconvert property="files" refid="files" pathsep="${line.separator}" dirsep="/">
+                  <globmapper from="${page}/*" to="*" handledirsep="true"/>
+                </pathconvert>
+                <echo file="${page}/files.txt" message="${files}"/>
+              </target>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>default-jar</id>
+            <phase>none</phase>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+</project>
