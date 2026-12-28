@@ -2,7 +2,9 @@
 
 A top-down role-playing game in plain Java. It uses no game engine and no library, only what comes with the JDK.
 
-[Project page](https://erikonis.github.io/projects/java-rpg/) with a film and an explanation of how it works.
+**[Play it in the browser](https://erikonis.github.io/play/lost-lantern/)** or read on the [project page](https://erikonis.github.io/projects/java-rpg/) how it works.
+
+[![Build](https://github.com/erikonis/RPG-2D-game-java/actions/workflows/build.yml/badge.svg)](https://github.com/erikonis/RPG-2D-game-java/actions)
 
 ![The hero fights in the forest and against the Ember Spirit](docs/pictures/play.gif)
 
@@ -15,7 +17,9 @@ The lantern of Willow Village has gone out. Something came out of the old mine a
 
 ## Play
 
-You need Java 17 or newer. Clone the repository, then build and start the game:
+In the [browser](https://erikonis.github.io/play/lost-lantern/), nothing has to be installed.
+
+On a computer with Java 17 or newer, download `lost-lantern.jar` from the [latest version](https://github.com/erikonis/RPG-2D-game-java/releases/latest) and start it with `java -jar lost-lantern.jar`. To build it yourself:
 
 ```sh
 ./mvnw package
