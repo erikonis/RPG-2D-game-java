@@ -35,6 +35,7 @@ final class EndScreen extends Screen {
             Text.centred(g, LINES[i], Game.WIDTH / 2, 34 + i * 12, i == 0 || i == 5 || i == 8 ? Text.GOLD : Text.LIGHT);
         }
         long minutes = world.steps() / 3600;
-        if (time > 170) Text.centred(g, "Time: " + minutes + " min    Rank: " + world.player().rank() + "    E: continue", Game.WIDTH / 2, 190, Text.MUTED);
+        String end = "Time: " + minutes + " min    Rank: " + world.player().rank() + "    " + game.controls.useKey() + ": continue";
+        if (time > 170) Text.centred(g, end, Game.WIDTH / 2, 190, Text.MUTED);
     }
 }

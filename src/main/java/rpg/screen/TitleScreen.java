@@ -61,6 +61,7 @@ final class TitleScreen extends Screen {
         Text.centred(g, "A small adventure in plain Java", Game.WIDTH / 2, 70, Text.LIGHT);
         menu.draw(g, Game.WIDTH / 2, 108);
         Text.centred(g, note, Game.WIDTH / 2, 176, Text.RED);
-        Text.centred(g, "Arrows or WASD: move    E: use    Space: attack", Game.WIDTH / 2, 200, Text.MUTED);
+        String keys = game.controls.isTouch() ? "Arrows: move    Use: choose, talk, open" : "Arrows or WASD: move    E: use    Space: attack";
+        Text.centred(g, keys, Game.WIDTH / 2, 200, Text.MUTED);
     }
 }

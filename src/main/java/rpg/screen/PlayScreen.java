@@ -155,7 +155,7 @@ final class PlayScreen extends Screen {
     private void hint(Graphics2D g) {
         Entity target = world.target();
         if (target == null || !world.player().isAlive() || !game.isPlaying()) return;
-        String text = "E: " + target.hint(world);
+        String text = game.controls.useKey() + ": " + target.hint(world);
         Text.centred(g, text, view.screenX(target.x), view.screenY(target.y) - 26, Text.LIGHT);
     }
 

@@ -116,6 +116,7 @@ final class ShopScreen extends Screen {
         }
         if (list.isEmpty()) Text.draw(g, "You have nothing to sell.", 78, top + 34, Text.MUTED);
         Text.draw(g, note, 78, top + height - 34, Text.LIGHT);
-        Text.draw(g, "Left, right: buy or sell    E: choose    Esc: leave", 78, top + height - 20, Text.MUTED);
+        String keys = "Left, right: buy, sell    " + game.controls.useKey() + ": choose    " + game.controls.backKey() + ": leave";
+        Text.draw(g, keys, 78, top + height - 20, Text.MUTED);
     }
 }

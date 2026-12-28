@@ -52,6 +52,18 @@ class GameTest {
     }
 
     @Test
+    void hintsNameWhatThePlayerCanPress() {
+        assertEquals("E", game.controls.useKey());
+        assertEquals("Esc", game.controls.backKey());
+        game.controls.setTouch(true);
+        assertEquals("Use", game.controls.useKey());
+        assertEquals("Menu", game.controls.backKey());
+        // Down to the settings, whose list of the keys is missing on a touch screen.
+        press(Action.DOWN, Action.USE);
+        assertEquals("SettingsScreen", game.screen());
+    }
+
+    @Test
     void everyScreenOpensAndCloses() {
         game.startNew();
         press(Action.INVENTORY);

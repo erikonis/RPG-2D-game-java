@@ -10,6 +10,26 @@ public final class Controls {
     private final Set<Action> held = EnumSet.noneOf(Action.class);
     private final Set<Action> fresh = EnumSet.noneOf(Action.class);
     private Set<Action> pressed = EnumSet.noneOf(Action.class);
+    private boolean touch;
+
+    /** Whether the player uses the buttons on a touch screen, whose labels differ from the keys. */
+    public void setTouch(boolean touch) {
+        this.touch = touch;
+    }
+
+    boolean isTouch() {
+        return touch;
+    }
+
+    /** What the player has to press to use, talk or choose. */
+    String useKey() {
+        return touch ? "Use" : "E";
+    }
+
+    /** What the player has to press to leave a screen. */
+    String backKey() {
+        return touch ? "Menu" : "Esc";
+    }
 
     public synchronized void press(Action action) {
         // A key that stays down sends the same message again and again. Only the first one counts.
